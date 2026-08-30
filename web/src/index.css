@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1a202c;
+  font-family: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+*::selection {
+  background: rgba(16, 185, 129, 0.18);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@layer components {
+  .field {
+    @apply w-full border-0 border-b border-slate-300 bg-white px-1 py-1.5 text-[14px]
+      text-slate-900 placeholder:text-slate-400 outline-none transition
+      focus:border-emerald-600 disabled:opacity-50;
+  }
+
+  .label {
+    @apply mb-0.5 block text-[11px] font-medium text-slate-500;
+  }
+
+  .btn-primary {
+    @apply border-0 bg-emerald-600 px-3 py-1.5 text-[13px] font-medium text-white
+      transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-ghost {
+    @apply border-0 bg-transparent px-2 py-1 text-[13px] font-medium text-slate-600
+      transition hover:text-emerald-700 disabled:opacity-40;
+  }
+
+  .btn-danger {
+    @apply border-0 bg-transparent px-2 py-1 text-[13px] font-medium text-red-600
+      transition hover:text-red-800 disabled:opacity-40;
+  }
+
+  /* horizontal rule with a small section title - replaces cards/boxes */
+  .section-line {
+    @apply flex items-baseline gap-3 border-0 border-b border-slate-200 pb-1.5;
+  }
+
+  .section-title {
+    @apply text-[13px] font-medium tracking-wide text-slate-900;
+  }
+
+  .section-note {
+    @apply text-[12px] text-slate-500;
+  }
+
+  .amount {
+    font-variant-numeric: tabular-nums;
+  }
+}

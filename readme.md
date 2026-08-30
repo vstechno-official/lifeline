@@ -1,0 +1,88 @@
+# Lifeline
+
+> **Your balance is not your future.**
+> We believe, just like the Japanese, in finding balance like that of yin and yang.
+
+<p align="center">
+  <img src="docs/preview.gif" alt="Lifeline walkthrough — create vault, commitments, voice capture, statement import, goal planner, shock test" width="880">
+</p>
+<p align="center"><sub><b>this is just a demo!</b> · <a href="docs/preview.mp4">video (mp4)</a> · <a href="docs/preview-raw.webm">raw (webm)</a></sub></p>
+
+Lifeline answers one question bank-applications can't: *after every coin(not literally, why the hulk do u see my looks over my feelings, my love for you,?) you've already promised, what's actually yours to spend today?*
+
+Your bank balance lies by omission — it doesn't subtract what you've committed to. Sis and bros, hence you should be loyal and always committed.
+anyways,
+ Lifeline is a private, local-first financial reality engine that folds every commitment into a day-by-day cashflow model and gives you a single honest number: **Safe-to-Spend** without the fre*king gp_t/ge_ini/claudi calls.
+
+## Why this exists
+
+I noticed my pocket money was never fully mine(bruh why the heck is it called pocket money even though its on the bank app and no physical trace exists?). Every month felt like a reset button — until I realised a chunk of each month's money was already owed to overspending from previous months. The balance said one thing; reality said another. 
+
+## The model
+
+```
+Safe-to-Spend = (min projected balance over your horizon) − (floor)
+Committed₇d   = every expense due in the next 7 days − income arriving
+```
+
+The engine is a **pure deterministic fold** over one sorted event list (balances + commitments + autopay mandates) — a design descended from Actual Budget's `forecast-projection.ts`. No randomness, no ML, no LLM APIs, no caching: given the same vault, the answer is always identical, and every event is an auditable state transition.
+
+**Floor rule:** Safe-to-Spend can go negative. That negative number is the point — it's your real position, not a comfort.
+
+## Architecture
+
+```
+Lifeline/
+├── server/            Python · FastAPI · zero external services
+│   └── lifeline/
+│       ├── core/engine.py        pure cashflow fold → SimResult
+│       ├── services/vault.py     encrypted vault (AES-256-GCM), all state
+│       ├── services/voice.py     NL → proposal parser (rupee-aware, confirm-first)
+│       ├── services/statements.py CSV/statement ingest
+│       ├── services/scenarios.py shock tests & goal planner
+│       └── main.py               REST API (stateless, vault-unaware)
+├── web/               React + TypeScript + Tailwind
+│   └── src/
+│       ├── lib/api.ts            typed API client, 423-aware
+│       ├── state/VaultContext.tsx vault lifecycle state machine
+│       └── components/           dashboard, timeline, commitments, voice,
+│                                 goals, shock, statements, settings
+└── research.md        the full Stage-1 research dossier
+```
+
+**Security model** (full dossier in [research.md](research.md)):
+- AES-256-GCM encryption (96-bit random IV, 128-bit auth tag, AAD-bound).
+- scrypt N=2¹⁷ key derivation; passphrase policy: 10 chars server-side, 12 UI-recommended.
+- 5-fail / 300 s lockout; in-memory session key; the server never persists keys.
+- One file on disk (`~/.lifeline/vault.enc`, override with `LIFELINE_DATA_DIR`).
+- Zero telemetry: the app cannot phone home.
+
+## Run it
+
+**Backend**
+```powershell
+cd server
+uvicorn lifeline.main:app --reload
+```
+
+**Frontend**
+```powershell
+cd web
+npm install        # first run only, like there is only 1 first time(why the hell is your mind so dirty bruh!)
+npm run dev
+```
+
+
+## Why not a bank feed?-some cutie pie might ask
+
+Account Aggregator access requires a licensed NBFC-AA entity. Until Lifeline (or its embedding bank) holds that licence, Stage 1 ingests reality the safe way: manual anchor + CSV statement paste + voice/typed capture with explicit confirmation. This is a deliberate compliance decision, not a missing feature — see [research.md](research.md) for the regulatory path (UPI AutoPay, e-mandate Framework 2026, DEPA).
+
+## if u star the above repo, and along with you 1000 others do. then i pinky-promise that i will add->
+
+Licensed-AA bank feeds via DEPA · notification-led autopay confirmation · multi-profile & shared households · freelancer tax pockets · Android/iOS vault apps (the vault file format is platform-neutral and the engine is a library — no SaaS dependency).
+
+---
+
+*Built as an open framework that bank applications can embed: the engine is deliberately dependency-light and vault-format-stable so it can run inside bank-grade infrastructure — highly secure, without data ever leaving the customer's device.*
+-----
+PS- I built it for origins hackathon 2026, but they ghosted me as they felt it would be onesided so opensourcing it to benefit you, my love.

@@ -1,0 +1,25 @@
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# vault data — never belongs in a repo
+data/
+*.vault
+*.lifeline
+
+# local artifacts
+*.log
+*.tmp
+palette.png
+
+# editor / os
+.vscode/
+.DS_Store
+Thumbs.db
