@@ -86,3 +86,6 @@ Licensed-AA bank feeds via DEPA · notification-led autopay confirmation · mult
 *Built as an open framework that bank applications can embed: the engine is deliberately dependency-light and vault-format-stable so it can run inside bank-grade infrastructure — highly secure, without data ever leaving the customer's device.*
 -----
 PS- I built it for origins hackathon 2026, but they ghosted me as they felt it would be onesided so opensourcing it to benefit you, my love.
+
+##### Signing off,
+#### Vedant
