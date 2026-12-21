@@ -58,7 +58,6 @@ Lifeline/
 â”‚       â”œâ”€â”€ lib/api.ts             typed API client, 423-aware
 â”‚       â”œâ”€â”€ state/VaultContext.tsx vault lifecycle state machine
 â”‚       â””â”€â”€ components/            reality, commitments, goals, import, settings
-â”œâ”€â”€ scripts/record_preview.py      scripted Playwright walkthrough â†’ docs/preview
 â””â”€â”€ research.md                    the full Stage-1 research dossier
 ```
 
