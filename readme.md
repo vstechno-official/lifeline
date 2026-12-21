@@ -97,8 +97,7 @@ python -m pytest tests/test_api.py -v
 
 Account Aggregator access requires a licensed NBFC-AA entity. Until Lifeline (or its embedding bank) holds that licence, Stage 1 ingests reality the safe way: manual anchor + CSV statement paste + voice/typed capture with explicit confirmation. This is a deliberate compliance decision, not a missing feature — see [research.md](research.md) for the regulatory path (UPI AutoPay, e-mandate Framework 2026, DEPA).
 
-## If u star the above repo, and along with you 1000 others do. then i pinky-promise that i will add â†’
-
+#TO ADD
 Licensed-AA bank feeds via DEPA · notification-led autopay confirmation · multi-profile & shared households · freelancer tax pockets · Android/iOS vault apps (the vault file format is platform-neutral and the engine is a library — no SaaS dependency).
 
 ---
@@ -106,7 +105,7 @@ Licensed-AA bank feeds via DEPA · notification-led autopay confirmation · mult
 *Built as an open framework that bank applications can embed: the engine is deliberately dependency-light and vault-format-stable so it can run inside bank-grade infrastructure — highly secure, without data ever leaving the customer's device.*
 
 -----
-PS- I built it for origins hackathon 2026, but they ghosted me as they felt it would be onesided so opensourcing it to benefit you, my love.
+PS- I built it for origins hackathon 2026, but they ghosted me as they felt it would be onesided so opensourcing it to benefit
 
 ##
 ### Signing off,
