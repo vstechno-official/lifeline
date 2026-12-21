@@ -1,4 +1,4 @@
-﻿# Lifeline
+# Lifeline
 
 > **Your balance is not your future.**
 > We believe, just like the Japanese, in finding balance like that of yin and yang.
